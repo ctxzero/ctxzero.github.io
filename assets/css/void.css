@@ -125,11 +125,10 @@ html.js .sec>.wrap{transform-origin:50% 0;
 .hline{font-family:var(--code);font-size:clamp(15px,1.15vw,18px);letter-spacing:.22em;text-transform:uppercase;font-weight:500}
 
 /* the vortex, slowed down and far away, behind every section */
-.abyss{position:fixed;left:50%;top:50%;z-index:0;width:max(170vmax,1600px);aspect-ratio:16/9;translate:-50% -50%;pointer-events:none;
-  opacity:0;transition:opacity 1.6s;
-  -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
-.abyss.on{opacity:.16}
-.abyss img{width:100%;height:100%;max-width:none;transform-origin:69.8% 31.2%;animation:abyss 260s linear infinite}
+.abyss{position:fixed;left:50%;top:46%;z-index:0;width:max(115vmax,1200px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;
+  opacity:0;transition:opacity 1.6s}
+.abyss.on{opacity:.2}
+.abyss img{width:100%;height:100%;max-width:none;transform-origin:50% 50%;animation:abyss 200s linear infinite}
 @keyframes abyss{to{transform:rotate(-360deg)}}
 .warp{z-index:1}
 

@@ -92,10 +92,6 @@ rv($('.contact .lede'),.1);
 })();
 
 
-/* ── nav + writeup names decrypt on hover ── */
-if(FINE&&!RM){
-  $$('.nav-links a,.nav .ct').forEach(a=>a.addEventListener('mouseenter',()=>scramble(a,{dur:450})));
-}
 
 /* ── HUD: section + depth ── */
 (function(){
