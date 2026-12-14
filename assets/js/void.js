@@ -158,12 +158,12 @@ rv($('.contact .lede'),.1);
   const ab=$('.abyss'), hero=$('#hero'); if(!ab||!hero) return;
   let q=false;
   function upd(){ q=false;
-    /* follows the hero's own progress: the vortex appears while the hero fades out */
-    const p=parseFloat(hero.style.getPropertyValue('--p'))||0;
-    const t=Math.min(1,Math.max(0,(p-.72)/.28));
-    const e=t*t*(3-2*t);
+    /* starts only once the hero has gone fully black, then comes up out of it over about a screen */
+    const vh=innerHeight, start=hero.offsetTop+hero.offsetHeight-vh;
+    const t=Math.min(1,Math.max(0,(scrollY-start)/(vh*.95)));
+    const e=t*t*t*(t*(t*6-15)+10);
     ab.style.opacity=(e*.2).toFixed(3);
-    if(!RM) ab.style.scale=(1+(1-e)*1.8).toFixed(3);
+    if(!RM) ab.style.scale=(1+(1-e)*.18).toFixed(3);
     const w=$('.warp'); if(w) w.style.opacity=e.toFixed(3);
   }
   addEventListener('scroll',()=>{ if(!q){ q=true; requestAnimationFrame(upd); } },{passive:true});
