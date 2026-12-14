@@ -14,14 +14,14 @@
 
 <meta property="og:type" content="profile" />
 <meta property="og:site_name" content="ctxzero" />
-<meta property="og:title" content="ctxzero - Recon to root." />
+<meta property="og:title" content="ctxzero" />
 <meta property="og:description" content="Penetration tester and security researcher. Web, network and Active Directory. CVE-2026-106933. CPTS, CWES, eJPT, CTI101, CLLMSE." />
 <meta property="og:url" content="https://www.ctxzero.dev/" />
 <meta property="og:image" content="https://www.ctxzero.dev/assets/og-v5.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="ctxzero - Recon to root." />
+<meta name="twitter:title" content="ctxzero" />
 <meta name="twitter:description" content="Penetration tester and security researcher. Web, network and Active Directory. CVE-2026-106933." />
 <meta name="twitter:image" content="https://www.ctxzero.dev/assets/og-v5.png" />
 
@@ -32,6 +32,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin.woff2" crossorigin />
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high" />
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Luis Schlegel","alternateName":"ctxzero","url":"https://www.ctxzero.dev/","jobTitle":"Penetration Tester","image":"https://www.ctxzero.dev/assets/og-v5.png","description":"Penetration tester and security researcher focused on web application, network and Active Directory offensive security.","knowsAbout":["Penetration Testing","Vulnerability Research","Active Directory Security","Web Application Security","Network Security","Offensive Security"],"sameAs":["https://github.com/ctxzero","https://www.linkedin.com/in/luisschlegel-cs/","https://tryhackme.com/p/ctxzero","https://profile.hackthebox.com/profile/019ccad4-67c2-71d4-9991-7d0936b42b9e","https://ctftime.org/team/442036","https://v1olet.xyz"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Certified Penetration Testing Specialist (CPTS)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"Hack The Box"},"url":"https://www.credly.com/badges/2ab3b138-3201-490d-bad0-cbb87b9fe256"},{"@type":"EducationalOccupationalCredential","name":"Certified Web Exploitation Specialist (CWES)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"Hack The Box"},"url":"https://www.credly.com/badges/761ef999-4aa6-40cc-b0ce-6a0ef93e7762/public_url"},{"@type":"EducationalOccupationalCredential","name":"eJPT","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"INE / eLearnSecurity"}},{"@type":"EducationalOccupationalCredential","name":"Cyber Threat Intelligence (CTI101)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"ArcX"}},{"@type":"EducationalOccupationalCredential","name":"Certified LLM Security Expert (CLLMSE)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"Red Team Leaders"}}]}
@@ -159,40 +160,65 @@ body.menu{overflow:hidden}
 .mmenu .mfoot a{border:0;padding:0;font-size:15px;font-weight:500;font-stretch:100%;letter-spacing:0}
 
 /* ════════════════════════════════════════════════════════════
-   HERO - flashlight over recon output
+   HERO - the vortex. The section is taller than the screen and
+   its stage is sticky, so scrolling drives --p from 0 to 1:
+   the image turns and zooms into the hole and goes dark.
    ════════════════════════════════════════════════════════════ */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;cursor:none;touch-action:pan-y}
-@media(hover:none){.hero{cursor:auto}}
-.field{position:absolute;inset:0;margin:0;padding:84px 12px 12px;font-family:var(--code);font-size:12px;line-height:1.62;white-space:pre;overflow:hidden;
-  user-select:none;pointer-events:none}
-.field.base{color:var(--ghost)}
-.field.lit{color:#979797;
-  -webkit-mask-image:radial-gradient(circle var(--r,200px) at var(--x,70%) var(--y,40%),#000 0,#000 35%,transparent 100%);
-          mask-image:radial-gradient(circle var(--r,200px) at var(--x,70%) var(--y,40%),#000 0,#000 35%,transparent 100%)}
-.field.lit b{color:#fff;font-weight:600}
-html.js .field.lit{opacity:0}
-html.js .field.lit.lit-on{animation:flicker 1.1s linear .35s both}
-@keyframes flicker{0%{opacity:0}8%{opacity:.8}12%{opacity:.1}22%{opacity:.9}26%{opacity:.25}40%{opacity:1}100%{opacity:1}}
-.ring{position:absolute;left:0;top:0;z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;pointer-events:none;
-  transform:translate(var(--px,-100px),var(--py,-100px));mix-blend-mode:difference}
-@media(hover:none){.ring{display:none}}
-.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,7,.95) 0,rgba(7,7,7,.82) 38%,rgba(7,7,7,0) 70%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
-@media(max-width:860px){.veil{background:linear-gradient(0deg,rgba(7,7,7,.97) 0,rgba(7,7,7,.9) 55%,rgba(7,7,7,0) 78%)}}
-.hero .wrap{position:relative;z-index:3;margin-top:auto;padding-block:120px clamp(56px,9vh,96px)}
-@media(max-width:860px){.hero .wrap{padding-top:40vh}}
-.hero h1{margin:0;font-size:clamp(64px,10.4vw,160px);font-weight:800;font-stretch:115%;line-height:.86;letter-spacing:-.045em;text-wrap:balance;max-width:8ch}
-.hero .role{margin:28px 0 0;font-size:clamp(18px,1.8vw,22px);font-weight:600;font-stretch:105%}
-.hero .lede{margin:10px 0 0;font-size:17px;color:var(--mut);max-width:50ch}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero .facts{display:flex;flex-wrap:wrap;margin:48px 0 0;padding:0;border-top:1px solid var(--line);max-width:900px}
-.hero .facts a,.hero .facts div{padding:16px 32px 0 0;font-size:13.5px;color:var(--mut)}
-.hero .facts b{display:block;color:var(--fg);font-size:15px;font-weight:650}
-.hero .facts a:hover b{text-decoration:underline;text-underline-offset:3px}
-html.js .hero .fade{opacity:0;transform:translateY(12px);animation:rise 1.1s var(--ease) both}
-@keyframes rise{to{opacity:1;transform:none}}
-.hero .hint{position:absolute;right:var(--pad);bottom:34px;z-index:3;font-size:13px;color:var(--dim)}
-@media(max-width:860px){.hero .hint{display:none}}
+.hero{position:relative;height:190svh;--p:0}
+.stage-h{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.vx{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+/* size and position are set in JS so the figure stays centred; the CSS values are the no-JS fallback */
+.vx img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:46% 47%;
+  transform-origin:54.6% 42%;
+  transform:scale(calc(1 + var(--p)*1.6)) rotate(calc(var(--p)*-38deg));will-change:transform}
+html.js .vx img{opacity:0;animation:vxIn 2.4s cubic-bezier(.2,.7,.1,1) .1s forwards}
+@keyframes vxIn{from{opacity:0;filter:brightness(2.4) blur(18px);scale:1.25}to{opacity:1;filter:none;scale:1}}
+.dust{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+/* darkness: a black that closes in from the edges and then swallows the centre */
+.shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse at var(--ox,50%) var(--oy,45%),transparent calc(70% - var(--p)*90%),var(--bg) calc(100% - var(--p)*80%))}
+.blackout{position:absolute;inset:0;z-index:2;background:var(--bg);opacity:calc(var(--p)*1.35 - .3);pointer-events:none}
+.grain{position:absolute;inset:-50%;z-index:3;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,5%)}80%{transform:translate(5%,-2%)}100%{transform:translate(0,0)}}
+.hero-l{position:absolute;inset:0 auto 0 0;z-index:3;width:min(55vw,860px);pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 55%,transparent)}
+@media(max-width:860px){.hero-l{width:100%;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.4) 45%,transparent 70%)}}
+
+.hero .wrap{position:relative;z-index:4;margin-top:auto;padding-block:120px clamp(48px,9vh,96px);
+  opacity:calc(1 - var(--p)*3.2);transform:translateY(calc(var(--p)*-90px))}
+.who{margin:0 0 18px;font-family:var(--code);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#bdbdbd}
+.who b{color:var(--fg);font-weight:600}
+.hero h1{margin:0;font-size:clamp(60px,7.2vw,140px);font-weight:900;font-stretch:122%;line-height:.8;letter-spacing:-.055em;white-space:nowrap;
+  text-shadow:0 0 60px rgba(0,0,0,.6)}
+.hero h1 .ch{display:inline-block}
+html.js .hero h1 .ch{opacity:0;animation:fall 1.25s cubic-bezier(.55,0,.25,1) both;animation-delay:calc(.9s + var(--i)*.085s)}
+@keyframes fall{
+  0%{opacity:0;transform:translate3d(calc(var(--dx)*1px),-75vh,0) rotate(calc(var(--r)*1deg));filter:blur(14px)}
+  55%{opacity:1;filter:blur(0)}
+  72%{transform:translate3d(0,.06em,0) rotate(0) scaleY(.9)}
+  86%{transform:translate3d(0,-.03em,0) scaleY(1.03)}
+  100%{opacity:1;transform:none;filter:none}}
+.hero h1 .zero{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.tagl{max-width:min(100%,40vw);display:flex;flex-wrap:wrap;gap:6px 22px;margin:30px 0 0;padding:0;list-style:none;font-family:var(--code);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfcfcf}
+.tagl li::before{content:"/ ";color:#6d6d6d}
+.hlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;pointer-events:auto}
+.hlinks a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;font-family:var(--code);font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s,color .25s,box-shadow .25s}
+.hlinks a:hover{background:var(--fg);color:var(--bg);box-shadow:inset 0 0 0 1px var(--fg)}
+.hlinks a.w{background:var(--fg);color:var(--bg);box-shadow:none}
+.hlinks a.w:hover{background:#cfcfcf}
+html.js .hero .late{opacity:0;animation:rise 1s var(--ease) both;animation-delay:var(--d)}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.cue{position:absolute;left:50%;bottom:26px;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--code);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9a9a9a;opacity:calc(1 - var(--p)*6)}
+.cue i{width:1px;height:42px;background:linear-gradient(var(--fg),transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){.cue{display:none}.hero .wrap{padding-top:45svh}.tagl{max-width:none}}
+@media(prefers-reduced-motion:reduce){
+  .vx img,.hero h1 .ch,.hero .late{animation:none!important;opacity:1!important}
+  .vx img{transform:none}.grain{animation:none}}
 
 /* ════════════════════════════════════════════════════════════
    SECTIONS
@@ -325,9 +351,10 @@ html.js .stats.in .n{opacity:1}
 .techs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 30px}
 @media(max-width:980px){.techs{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:0}}
 @media(max-width:600px){.techs{grid-template-columns:minmax(0,1fr)}}
-.tech{background:var(--bg);padding:20px 22px;transition:background .25s}
+.tech{background:var(--bg);padding:16px 20px;transition:background .25s}
 .tech:hover{background:var(--s2)}
-.tech b{display:block;font-size:16px;font-weight:650}
+.tech b{display:block;font-size:15.5px;font-weight:650}
+.tech.more{grid-column:1/-1}
 .tech span{display:block;margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--mut)}
 .tech.more b{color:var(--mut)}
 .acc-h{margin:0 0 20px;font-size:15px;font-weight:600;color:var(--mut)}
@@ -378,8 +405,16 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 .filt.on{background:var(--fg);color:var(--bg);box-shadow:inset 0 0 0 1px var(--fg)}
 .filt small{font-size:12px;opacity:.55;margin-left:6px;font-variant-numeric:tabular-nums}
 .wu-count{font-size:14px;color:var(--dim)}
+/* type marker: the only colour on the page */
+.ty{display:inline-flex;align-items:center;gap:8px;font-family:var(--code);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.ty::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc);box-shadow:0 0 10px var(--tc)}
+.ty-sherlock{--tc:#4f8cff}
+.ty-machine{--tc:#ff4d4d}
+.filt .ty{font-size:inherit;letter-spacing:0;text-transform:capitalize;font-family:inherit}
+.filt.on .ty::before{box-shadow:none}
+.filt-sep{width:1px;height:22px;align-self:center;background:var(--line-2);margin:0 4px}
 .wl{border-top:1px solid var(--line)}
-.wr{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px 110px 28px;align-items:center;gap:20px;padding:22px 16px;border-bottom:1px solid var(--line);
+.wr{display:grid;grid-template-columns:minmax(0,1fr) 120px 150px 120px 110px 28px;align-items:center;gap:20px;padding:22px 16px;border-bottom:1px solid var(--line);
   transition:background .3s,color .3s}
 .wr:hover{background:var(--fg);color:var(--bg)}
 .wr .nm{font-size:clamp(24px,2.6vw,34px);font-weight:800;font-stretch:112%;letter-spacing:-.035em;line-height:1.05;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -390,8 +425,8 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 .wr .os{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:capitalize}
 .wr .os svg{width:14px;height:14px}
 .wr .rt{font-size:14px;font-variant-numeric:tabular-nums}
-.wr .lvl,.wr .os,.wr .rt{color:var(--mut);transition:color .3s}
-.wr:hover .lvl,.wr:hover .os,.wr:hover .rt{color:#444}
+.wr .lvl,.wr .os,.wr .rt,.wr .ty{color:var(--mut);transition:color .3s}
+.wr:hover .lvl,.wr:hover .os,.wr:hover .rt,.wr:hover .ty{color:#444}
 .wr .go{width:22px;height:22px;transition:transform .4s var(--ease)}
 .wr:hover .go{transform:translateX(4px)}
 @media(max-width:760px){
@@ -598,26 +633,30 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 
 <!-- ═════════════ HERO ═════════════ -->
 <section class="hero" id="hero" aria-labelledby="heroTitle">
-  <pre class="field base" id="fBase" aria-hidden="true"></pre>
-  <pre class="field lit" id="fLit" aria-hidden="true"></pre>
-  <div class="veil" aria-hidden="true"></div>
-  <i class="ring" id="ring" aria-hidden="true"></i>
-  <div class="wrap">
-    <h1 id="heroTitle" class="fade" style="animation-delay:.2s">Recon to root.</h1>
-    <p class="role fade" style="animation-delay:.55s">ctxzero, penetration tester and security researcher</p>
-    <p class="lede fade" style="animation-delay:.65s">I'm Luis Schlegel. I break web applications, networks and Active Directory by hand, then write down every step so it can be reproduced and fixed.</p>
-    <div class="cta fade" style="animation-delay:.75s">
-      <a class="pb pb-w" href="#disclosures">Read the advisory<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="pb pb-o" href="#writeups">Browse writeups</a>
+  <div class="stage-h">
+    <div class="vx" aria-hidden="true"><img id="vxImg" src="assets/hero.webp" alt="" width="736" height="1307" decoding="async" fetchpriority="high" /></div>
+    <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="blackout" aria-hidden="true"></div>
+    <div class="hero-l" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="who late" style="--d:.6s"><b>Luis Schlegel</b></p>
+      <h1 id="heroTitle" aria-label="ctxzero"><span aria-hidden="true"><span class="ch" style="--i:0;--dx:-40;--r:-24">c</span><span class="ch" style="--i:1;--dx:30;--r:18">t</span><span class="ch" style="--i:2;--dx:-20;--r:-30">x</span><span class="ch zero" style="--i:3;--dx:50;--r:26">z</span><span class="ch zero" style="--i:4;--dx:-60;--r:-14">e</span><span class="ch zero" style="--i:5;--dx:24;--r:34">r</span><span class="ch zero" style="--i:6;--dx:-30;--r:-20">o</span></span></h1>
+      <ul class="tagl late" style="--d:1.9s">
+        <li>Penetration tester</li>
+        <li>CVE-2026-106933</li>
+        <li>CPTS &middot; CWES</li>
+        <li>v1olet</li>
+      </ul>
+      <div class="hlinks late" style="--d:2.15s">
+        <a class="w" href="#writeups">Writeups</a>
+        <a href="#disclosures">CVE</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
-    <div class="facts fade" style="animation-delay:.9s">
-      <a href="#disclosures"><b>CVE-2026-106933</b>Disclosure</a>
-      <div><b>CPTS, CWES, eJPT</b>Certified</div>
-      <a href="#team"><b>v1olet</b>CTF co-captain</a>
-      <a href="#contact"><b>Available</b>Open to opportunities</a>
-    </div>
+    <div class="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </div>
-  <p class="hint" aria-hidden="true">Move the light across the page</p>
 </section>
 
 <!-- ═════════════ DISCLOSURES ═════════════
@@ -627,7 +666,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="discTitle">Disclosures</h2>
-      <p>Vulnerabilities I found and reported through coordinated disclosure. Proof-of-concept details stay private until the vendor or database releases them.</p>
+      <p>Found, reported, credited.</p>
     </div>
     <div class="stage">
       <article class="adv io" id="adv1" aria-labelledby="advTitle">
@@ -697,27 +736,27 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="aboutTitle">About</h2>
-      <p>Luis Schlegel, ctxzero online. Based in Europe, working across web application, network and Active Directory security.</p>
+      
     </div>
     <div class="about">
       <div>
-        <p class="statement">A scanner flag is a starting point, not a finding. <span>What matters is why something is exploitable, what it chains into, and what it costs when someone walks that path end to end.</span></p>
+        <p class="statement">Pentester from Europe. <span>Web, networks, Active Directory. Lately the blue side too.</span></p>
         <div class="about-copy">
-          <p>I work manual-first and back it with the right tooling. Everything I learn ends up in two places: writeups that document the full route from recon to root, and tools I build when the existing option is too slow or too loud.</p>
-          <p>Right now I'm pushing deeper into web application security and vulnerability research, and starting to work the other side of the fence, blue team and forensics, because knowing how detection fails makes for better offense.</p>
+          <p>I go through targets by hand first and use tooling where it saves time. What I learn goes into writeups, and into my own tools when nothing existing fits.</p>
+          <p>Right now: more web research and forensics. HTB Sherlocks are part of that.</p>
         </div>
       </div>
       <dl class="kv">
         <div><dt>Focus</dt><dd>Web, network, Active Directory</dd></div>
-        <div><dt>Approach</dt><dd>Enumerate everything. Verify by hand. Prove impact.</dd></div>
+        <div><dt>Approach</dt><dd>Manual first</dd></div>
         <div><dt>Research</dt><dd>WordPress plugin security</dd></div>
-        <div><dt>Currently</dt><dd>Moving into blue team and forensics</dd></div>
+        <div><dt>Currently</dt><dd>DFIR, Sherlocks</dd></div>
         <div><dt>Team</dt><dd>Co-captain at <a class="link" href="https://v1olet.xyz" target="_blank" rel="noopener">v1olet</a></dd></div>
         <div><dt>Status</dt><dd>Open to opportunities</dd></div>
       </dl>
     </div>
     <div class="stats io" id="stats">
-      <div class="stat"><div class="n" id="statWu" data-count="9">9</div><div class="k">Machines documented</div></div>
+      <div class="stat"><div class="n" id="statWu" data-count="9">9</div><div class="k">Writeups</div></div>
       <div class="stat"><div class="n" data-count="5">5</div><div class="k">Certifications</div></div>
       <div class="stat"><div class="n" data-count="1">1</div><div class="k">CVE credited</div></div>
       <div class="stat"><div class="n" data-count="2"><span>2</span><sup>nd</sup></div><div class="k">Best CTF finish, twice</div></div>
@@ -730,40 +769,40 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="workTitle">What I test</h2>
-      <p>Grouped the way an engagement runs. Every item is something I've used against a real target, not a line from a syllabus.</p>
+      
     </div>
     <div class="acc" id="acc">
       <div class="acc-i open">
         <button class="acc-b" type="button" aria-expanded="true" aria-controls="acc-web"><span class="t">Web apps</span><span class="c">11 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-web"><div><div class="techs"><div class="tech"><b>SQL injection</b><span>Union, boolean, time-based and out-of-band. Found by hand, automated only to speed up extraction.</span></div><div class="tech"><b>Cross-site scripting</b><span>Reflected, stored and DOM-based, carried through to a real impact demo, not an alert box.</span></div><div class="tech"><b>File upload</b><span>Extension, content-type and parser bypasses that end in code execution or stored XSS.</span></div><div class="tech"><b>SSRF</b><span>Internal service reach, cloud metadata and protocol smuggling out of one trusted fetch.</span></div><div class="tech"><b>IDOR and BOLA</b><span>Object and function level access control tested across every role the app defines.</span></div><div class="tech"><b>Auth bypass</b><span>Session handling, JWT flaws, reset logic and multi-step flows that trust the wrong step.</span></div><div class="tech"><b>SSTI</b><span>Template engine detection, then escalation from expression evaluation to RCE.</span></div><div class="tech"><b>Command injection</b><span>Argument and metacharacter injection, including blind and filtered variants.</span></div><div class="tech"><b>LFI and traversal</b><span>Traversal into source disclosure, log poisoning and file-read-to-RCE chains.</span></div><div class="tech"><b>Prototype pollution</b><span>Polluting Object.prototype to reach a gadget the application never meant to expose, client and server side.</span></div><div class="tech"><b>PHP object injection</b><span>Unserialize on attacker-controlled input, then a POP chain through the app's own classes to RCE.</span></div><div class="tech more"><b>And more</b><span>Deserialisation beyond PHP, CORS and cache poisoning, request smuggling, XXE, race conditions, business-logic abuse.</span></div></div></div></div>
+        <div class="acc-p" id="acc-web"><div><div class="techs"><div class="tech"><b>SQL injection</b></div><div class="tech"><b>Cross-site scripting</b></div><div class="tech"><b>File upload</b></div><div class="tech"><b>SSRF</b></div><div class="tech"><b>IDOR and BOLA</b></div><div class="tech"><b>Auth bypass</b></div><div class="tech"><b>SSTI</b></div><div class="tech"><b>Command injection</b></div><div class="tech"><b>LFI and traversal</b></div><div class="tech"><b>Prototype pollution</b></div><div class="tech"><b>PHP object injection</b></div><div class="tech more"><b>And more</b><span>Deserialisation beyond PHP, CORS and cache poisoning, request smuggling, XXE, race conditions, business-logic abuse.</span></div></div></div></div>
       </div>
       <div class="acc-i">
         <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-ad"><span class="t">Active Directory</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-ad"><div><div class="techs"><div class="tech"><b>BloodHound</b><span>Graph the domain and find the shortest honest path from foothold to Domain Admin.</span></div><div class="tech"><b>Kerberoasting</b><span>Pulling service tickets for SPN accounts and cracking them offline, no noise on the wire.</span></div><div class="tech"><b>AS-REP roasting</b><span>Harvesting hashes from accounts that never required Kerberos pre-authentication.</span></div><div class="tech"><b>NTLM relay</b><span>Coercing authentication and relaying it to a service that forgot to require signing.</span></div><div class="tech"><b>ADCS abuse</b><span>Certificate template misconfiguration, ESC1 through ESC8, into domain-wide authentication.</span></div><div class="tech"><b>DCSync</b><span>Replicating the directory to pull every hash in the domain once the rights are there.</span></div><div class="tech"><b>Delegation abuse</b><span>Unconstrained, constrained and resource-based delegation turned into impersonation.</span></div><div class="tech"><b>ACL abuse</b><span>GenericAll, WriteDACL and friends: the ACL edges nobody audits after a migration.</span></div><div class="tech more"><b>And more</b><span>Silver and golden tickets, shadow credentials, GPO abuse, LAPS and gMSA reads, trust and cross-forest paths.</span></div></div></div></div>
+        <div class="acc-p" id="acc-ad"><div><div class="techs"><div class="tech"><b>BloodHound</b></div><div class="tech"><b>Kerberoasting</b></div><div class="tech"><b>AS-REP roasting</b></div><div class="tech"><b>NTLM relay</b></div><div class="tech"><b>ADCS abuse</b></div><div class="tech"><b>DCSync</b></div><div class="tech"><b>Delegation abuse</b></div><div class="tech"><b>ACL abuse</b></div><div class="tech more"><b>And more</b><span>Silver and golden tickets, shadow credentials, GPO abuse, LAPS and gMSA reads, trust and cross-forest paths.</span></div></div></div></div>
       </div>
       <div class="acc-i">
         <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-net"><span class="t">Network</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-net"><div><div class="techs"><div class="tech"><b>Service enumeration</b><span>Every service, every version, every default credential, before anything gets exploited.</span></div><div class="tech"><b>SMB and RPC</b><span>Share hunting, null sessions, RPC enumeration and everything they leak about the domain.</span></div><div class="tech"><b>Pivoting</b><span>Turning one compromised host into a route to the segments that actually matter.</span></div><div class="tech"><b>Tunneling</b><span>Chisel, ligolo and SSH tunnels to reach internal services from outside the perimeter.</span></div><div class="tech"><b>Lateral movement</b><span>Reusing credentials and trust relationships to move sideways without tripping anything.</span></div><div class="tech"><b>Linux privesc</b><span>SUID, capabilities, cron, kernel and misconfigured services on the way to root.</span></div><div class="tech"><b>Windows privesc</b><span>Token abuse, unquoted paths, service permissions and privilege escalation to SYSTEM.</span></div><div class="tech"><b>Password attacks</b><span>Spraying, targeted cracking and credential reuse, quietly and within lockout policy.</span></div><div class="tech more"><b>And more</b><span>SNMP and NFS, LDAP and MSSQL, printer and IoT footholds, VPN and RDP exposure, port forwarding through jump hosts.</span></div></div></div></div>
+        <div class="acc-p" id="acc-net"><div><div class="techs"><div class="tech"><b>Service enumeration</b></div><div class="tech"><b>SMB and RPC</b></div><div class="tech"><b>Pivoting</b></div><div class="tech"><b>Tunneling</b></div><div class="tech"><b>Lateral movement</b></div><div class="tech"><b>Linux privesc</b></div><div class="tech"><b>Windows privesc</b></div><div class="tech"><b>Password attacks</b></div><div class="tech more"><b>And more</b><span>SNMP and NFS, LDAP and MSSQL, printer and IoT footholds, VPN and RDP exposure, port forwarding through jump hosts.</span></div></div></div></div>
       </div>
       <div class="acc-i">
         <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-recon"><span class="t">Recon</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-recon"><div><div class="techs"><div class="tech"><b>Nmap and RustScan</b><span>Full TCP and UDP sweeps, version fingerprinting, then scripted follow-up on anything that answers.</span></div><div class="tech"><b>Subdomain enumeration</b><span>Passive and active discovery to widen the surface before touching the primary app.</span></div><div class="tech"><b>Content discovery</b><span>Directory and parameter fuzzing with curated plus target-specific wordlists.</span></div><div class="tech"><b>Vhost fuzzing</b><span>Host-header fuzzing to surface virtual hosts that never appear in public DNS.</span></div><div class="tech"><b>DNS enumeration</b><span>Record sweeps and AD-linked SRV entries to map domain layout before authenticating.</span></div><div class="tech"><b>OSINT</b><span>Leaked credentials, public repos, staff, tech stack and forgotten infrastructure.</span></div><div class="tech"><b>Service fingerprinting</b><span>Banner and behaviour analysis to pin the exact build before picking an exploit path.</span></div><div class="tech"><b>User and email enumeration</b><span>Building the valid-account list before a single password is ever tried.</span></div><div class="tech more"><b>And more</b><span>Certificate transparency, ASN and IP-range mapping, cloud-storage discovery, JS-bundle mining for hidden endpoints.</span></div></div></div></div>
+        <div class="acc-p" id="acc-recon"><div><div class="techs"><div class="tech"><b>Nmap and RustScan</b></div><div class="tech"><b>Subdomain enumeration</b></div><div class="tech"><b>Content discovery</b></div><div class="tech"><b>Vhost fuzzing</b></div><div class="tech"><b>DNS enumeration</b></div><div class="tech"><b>OSINT</b></div><div class="tech"><b>Service fingerprinting</b></div><div class="tech"><b>User and email enumeration</b></div><div class="tech more"><b>And more</b><span>Certificate transparency, ASN and IP-range mapping, cloud-storage discovery, JS-bundle mining for hidden endpoints.</span></div></div></div></div>
       </div>
       <div class="acc-i">
         <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-post"><span class="t">Post-exploitation</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-post"><div><div class="techs"><div class="tech"><b>Credential dumping</b><span>LSASS, SAM, DPAPI and the credential material that unlocks the rest of the estate.</span></div><div class="tech"><b>Persistence</b><span>Demonstrating durable access the way an actual intruder would keep it.</span></div><div class="tech"><b>Impact demonstration</b><span>Proving what the compromise is worth in business terms, not in CVSS points.</span></div><div class="tech"><b>Exfiltration simulation</b><span>Controlled, scoped exfiltration to show the data path really is open.</span></div><div class="tech"><b>Artifact cleanup</b><span>Tracking every artifact dropped and handing back a clean environment.</span></div><div class="tech"><b>Reporting</b><span>Reproducible steps, evidence and remediation a defender can act on the same week.</span></div><div class="tech"><b>Evidence capture</b><span>Screenshots, command logs and timestamps captured while the work happens, not after.</span></div><div class="tech"><b>Scope discipline</b><span>Knowing exactly where the engagement stops, and actually stopping there.</span></div><div class="tech more"><b>And more</b><span>Log review for what a defender would have seen, detection notes, retest cycles, remediation walkthroughs with the dev team.</span></div></div></div></div>
+        <div class="acc-p" id="acc-post"><div><div class="techs"><div class="tech"><b>Credential dumping</b></div><div class="tech"><b>Persistence</b></div><div class="tech"><b>Impact demonstration</b></div><div class="tech"><b>Exfiltration simulation</b></div><div class="tech"><b>Artifact cleanup</b></div><div class="tech"><b>Reporting</b></div><div class="tech"><b>Evidence capture</b></div><div class="tech"><b>Scope discipline</b></div><div class="tech more"><b>And more</b><span>Log review for what a defender would have seen, detection notes, retest cycles, remediation walkthroughs with the dev team.</span></div></div></div></div>
       </div>
       <div class="acc-i">
         <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-tool"><span class="t">Tooling</span><span class="c">8 tools</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-tool"><div><div class="techs"><div class="tech"><b>Python</b><span>Primary language for scanners, exploit PoCs and anything that has to run fast and async.</span></div><div class="tech"><b>Bash</b><span>Glue for engagement workflow: enumeration pipelines and repeatable loot handling.</span></div><div class="tech"><b>PowerShell</b><span>Living off the land on Windows estates without dropping foreign binaries.</span></div><div class="tech"><b>Exploit PoCs</b><span>Writing the proof of concept when the public exploit is broken, loud or nonexistent.</span></div><div class="tech"><b>Automation</b><span>Automating the boring 80% so the interesting 20% gets the full attention span.</span></div><div class="tech"><b>Burp Suite</b><span>The daily driver for anything that speaks HTTP.</span></div><div class="tech"><b>Impacket</b><span>The AD toolkit that handles the protocol work so the thinking stays on the attack path.</span></div><div class="tech"><b>Wordlist crafting</b><span>Target-derived wordlists that beat a generic ten-million-line dump every time.</span></div><div class="tech more"><b>And more</b><span>Ffuf and feroxbuster, netexec, sqlmap where it earns its place, Nuclei templates, Ghidra for the occasional binary.</span></div></div></div></div>
+        <div class="acc-p" id="acc-tool"><div><div class="techs"><div class="tech"><b>Python</b></div><div class="tech"><b>Bash</b></div><div class="tech"><b>PowerShell</b></div><div class="tech"><b>Exploit PoCs</b></div><div class="tech"><b>Automation</b></div><div class="tech"><b>Burp Suite</b></div><div class="tech"><b>Impacket</b></div><div class="tech"><b>Wordlist crafting</b></div><div class="tech more"><b>And more</b><span>Ffuf and feroxbuster, netexec, sqlmap where it earns its place, Nuclei templates, Ghidra for the occasional binary.</span></div></div></div></div>
       </div>
     </div>
 
     <div class="proc" aria-label="How an engagement runs">
-      <div class="step"><div class="no">1</div><h3>Recon</h3><p>Map the whole attack surface before touching anything. The finding that matters is usually on the host nobody remembered was in scope.</p></div>
-      <div class="step"><div class="no">2</div><h3>Exploitation</h3><p>Verify by hand, then chain. Individually low-severity issues become the interesting part once they stack.</p></div>
-      <div class="step"><div class="no">3</div><h3>Post-exploitation</h3><p>Escalate, pivot and demonstrate impact, because "we got a shell" is not a risk statement anyone can act on.</p></div>
-      <div class="step"><div class="no">4</div><h3>Reporting</h3><p>Reproducible steps, evidence, real business impact and remediation that fits how the team actually ships.</p></div>
+      <div class="step"><div class="no">1</div><h3>Recon</h3><p>Map everything before touching anything.</p></div>
+      <div class="step"><div class="no">2</div><h3>Exploitation</h3><p>Verify by hand, then chain.</p></div>
+      <div class="step"><div class="no">3</div><h3>Post-exploitation</h3><p>Escalate, pivot, show what it actually gives an attacker.</p></div>
+      <div class="step"><div class="no">4</div><h3>Reporting</h3><p>Steps someone else can reproduce, and a fix that fits.</p></div>
     </div>
   </div>
 </section>
@@ -775,7 +814,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
       <div>
         <h3 id="toolTitle">PortHunt</h3>
         <p class="kind">Open-source tool, Python</p>
-        <p class="d">A high-speed asynchronous port scanner with built-in CVE lookup and JSON or HTML reporting. Built because I wanted enumeration output that walks straight into a report instead of needing twenty minutes of reformatting first.</p>
+        <p class="d">Async port scanner with CVE lookup and JSON or HTML reports.</p>
         <ul class="chips"><li>python</li><li>asyncio</li><li>cve lookup</li><li>json / html</li></ul>
         <div class="cta">
           <a class="pb pb-o" href="https://www.ctxzero.dev/PortHunt/" target="_blank" rel="noopener">View PortHunt</a>
@@ -810,14 +849,14 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="wuTitle">Writeups</h2>
-      <p>Hack The Box machines, recon to root with every wrong turn included. Pulled live from the <a class="link" href="https://github.com/ctxzero/writeups" target="_blank" rel="noopener">writeups repo</a> and readable right here.</p>
+      <p>HTB machines and Sherlocks, from the <a class="link" href="https://github.com/ctxzero/writeups" target="_blank" rel="noopener">writeups repo</a>.</p>
     </div>
     <div class="wu-bar">
       <div class="filters" id="filters" role="group" aria-label="Filter writeups"></div>
-      <span class="wu-count" id="wuCount">Loading from GitHub</span>
+      <span class="wu-count" id="wuCount">Loading</span>
     </div>
     <div class="wl" id="wuList" aria-live="polite"><div class="wr-skel"></div><div class="wr-skel"></div><div class="wr-skel"></div></div>
-    <noscript><p class="wu-msg">Writeups load from GitHub with JavaScript. Browse them at <a class="link" href="https://github.com/ctxzero/writeups/tree/main/HackTheBox/Machines">github.com/ctxzero/writeups</a>.</p></noscript>
+    <noscript><p class="wu-msg">Writeups load from GitHub with JavaScript. Browse them at <a class="link" href="https://github.com/ctxzero/writeups/tree/main/HackTheBox">github.com/ctxzero/writeups</a>.</p></noscript>
   </div>
 </section>
 
@@ -826,7 +865,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="teamTitle">v1olet</h2>
-      <p>I'm co-captain of <a class="link" href="https://v1olet.xyz" target="_blank" rel="noopener">v1olet</a>, an independent offensive security research team. I run the roster, pick the events, decide how we split the board, and play every competition myself.</p>
+      <p>Co-captain of <a class="link" href="https://v1olet.xyz" target="_blank" rel="noopener">v1olet</a>.</p>
     </div>
     <div class="board io" id="board">
       <div class="ev top"><div class="pl">2<sup>nd</sup></div><div class="nm"><b>BrunnerCTF</b><span>Web, pwn, reversing, crypto, forensics</span></div><div class="fld"><span>1,103 teams</span><div class="track"><i style="--w:79%"></i></div></div><div class="pct">Top 0.2%</div></div>
@@ -843,19 +882,19 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="credTitle">Credentials</h2>
-      <p>Hands-on exams graded on both the hacking and the report. Each one is independently verifiable.</p>
+      
     </div>
     <div class="creds">
       <article class="cr">
         <div class="cr-h"><img src="assets/cpts.webp" width="176" height="176" alt="CPTS badge from Hack The Box" loading="lazy" />
           <div><h3>Certified Penetration Testing Specialist</h3><p class="by">Hack The Box, CPTS</p></div></div>
-        <p class="desc">A ten-day, fully hands-on exam: blackbox web, external and internal penetration testing against a real Active Directory network over VPN. It starts with a letter of engagement and ends with a commercial-grade report, so it grades the communication of findings as much as the testing.</p>
+        <p class="desc">10-day exam. Web, external and internal AD, commercial report.</p>
         <div class="cr-f"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Verified</span><a href="https://www.credly.com/badges/2ab3b138-3201-490d-bad0-cbb87b9fe256" target="_blank" rel="noopener">View on Credly</a></div>
       </article>
       <article class="cr">
         <div class="cr-h"><img src="assets/cwes.webp" width="176" height="176" alt="CWES badge from Hack The Box" loading="lazy" />
           <div><h3>Certified Web Exploitation Specialist</h3><p class="by">Hack The Box, CWES</p></div></div>
-        <p class="desc">A live web application target: find the entry point, chain the findings into real impact and document it professionally, covering APIs and GraphQL alongside classic injection and access control. Issued as CBBH until October 2025.</p>
+        <p class="desc">Web exploitation exam with report. Formerly CBBH.</p>
         <div class="cr-f"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Verified</span><a href="https://www.credly.com/badges/761ef999-4aa6-40cc-b0ce-6a0ef93e7762/public_url" target="_blank" rel="noopener">View on Credly</a></div>
       </article>
     </div>
@@ -870,8 +909,8 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 <!-- ═════════════ CONTACT ═════════════ -->
 <section class="sec contact" id="contact" aria-labelledby="contactTitle" style="padding-bottom:0">
   <div class="wrap">
-    <h2 class="big" id="contactTitle"><span class="dark">Got something worth breaking?</span><span class="lit" aria-hidden="true">Got something worth breaking?</span></h2>
-    <p class="lede">Engagements, collaboration, research, or a CTF roster that needs another pair of hands. I usually reply within a day.</p>
+    <h2 class="big" id="contactTitle"><span class="dark">Say hi.</span><span class="lit" aria-hidden="true">Say hi.</span></h2>
+    <p class="lede">Mail or Discord.</p>
     <div class="cta">
       <button class="pb pb-w" id="mailBtn" type="button"><span id="mailSub">Show e-mail address</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <a class="pb pb-o" id="mailTo" hidden>Open in mail app</a>
@@ -887,7 +926,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     <footer class="footer">
       <span>&copy; 2026 ctxzero, Luis Schlegel</span>
       <span class="clock" id="clock">--:--:-- UTC</span>
-      <span>Hand-built, no framework</span>
+      <span>No framework</span>
     </footer>
   </div>
 </section>
@@ -897,7 +936,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 <!-- ═════════════ READER ═════════════ -->
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle" aria-hidden="true">
   <div class="r-bar">
-    <span class="rdiff" id="rDiff">HTB</span>
+    <span class="rdiff" id="rDiff">HTB</span><span class="ty" id="rType"></span>
     <h2 id="rTitle"></h2>
     <div class="r-acts">
       <button id="rLink" type="button">Copy link</button>
