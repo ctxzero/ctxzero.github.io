@@ -32,6 +32,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraktur-latin.woff2" crossorigin />
 <link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 
@@ -594,6 +595,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   .contact .big .lit{display:none}
 }
 </style>
+<link rel="stylesheet" href="assets/css/void.css" />
 <noscript><style>
   .adv{opacity:1!important;transform:none!important}
   .term-body .ln{opacity:1!important}
@@ -608,6 +610,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <div class="torch" id="torch" aria-hidden="true"></div>
+<div class="pgrain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <nav class="nav-links" id="navLinks" aria-label="Sections">
@@ -659,6 +662,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
         <a href="#contact">Contact</a>
       </div>
     </div>
+    <p class="inside" aria-hidden="true">you're in.</p>
     <div class="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </div>
 </section>
@@ -765,6 +769,12 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     </div>
   </div>
 </section>
+
+<!-- ═════════════ MARQUEE ═════════════ -->
+<div class="mq" aria-hidden="true">
+  <div class="mq-row a"><span>ctxzero <em>BREAKING IN</em> <s>//</s></span><span>ctxzero <em>BREAKING IN</em> <s>//</s></span><span>ctxzero <em>BREAKING IN</em> <s>//</s></span><span>ctxzero <em>BREAKING IN</em> <s>//</s></span></div>
+  <div class="mq-row b"><span>Dfir <em>PENTEST</em> <s>//</s></span><span>Dfir <em>PENTEST</em> <s>//</s></span><span>Dfir <em>PENTEST</em> <s>//</s></span><span>Dfir <em>PENTEST</em> <s>//</s></span></div>
+</div>
 
 <!-- ═════════════ WORK ═════════════ -->
 <section class="sec" id="work" aria-labelledby="workTitle">
@@ -902,6 +912,10 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   </div>
 </section>
 
+<div class="mq" aria-hidden="true">
+  <div class="mq-row a"><span>Say hi <em>DISCORD</em> <s>//</s></span><span>Say hi <em>DISCORD</em> <s>//</s></span><span>Say hi <em>DISCORD</em> <s>//</s></span><span>Say hi <em>DISCORD</em> <s>//</s></span></div>
+</div>
+
 <!-- ═════════════ CONTACT ═════════════ -->
 <section class="sec contact" id="contact" aria-labelledby="contactTitle" style="padding-bottom:0">
   <div class="wrap">
@@ -920,6 +934,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
       <span>No framework</span>
     </footer>
   </div>
+  <div class="giant" aria-hidden="true"><span class="g-d">ctxzero</span><span class="g-l">ctxzero</span></div>
 </section>
 
 </main>
@@ -944,5 +959,6 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/void.js" defer></script>
 </body>
 </html>
