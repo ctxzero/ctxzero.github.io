@@ -203,7 +203,8 @@ html.js .hero h1 .ch{opacity:0;animation:fall 1.25s cubic-bezier(.55,0,.25,1) bo
   100%{opacity:1;transform:none;filter:none}}
 .hero h1 .zero{color:transparent;-webkit-text-stroke:2px var(--fg)}
 .tagl{max-width:calc(50vw - max(var(--pad),(100vw - 1320px)/2 + var(--pad)) - 70px);display:flex;flex-wrap:wrap;gap:6px 22px;margin:30px 0 0;padding:0;list-style:none;font-family:var(--code);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfcfcf}
-.tagl li::before{content:"/ ";color:#6d6d6d}
+.tagl{flex-direction:column}
+.tagl li::before{content:"// ";color:#6d6d6d}
 .hlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;pointer-events:auto}
 .hlinks a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;font-family:var(--code);font-size:13px;letter-spacing:.08em;text-transform:uppercase;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s,color .25s,box-shadow .25s}
@@ -603,7 +604,6 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 <div class="torch" id="torch" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="ctxzero, back to top">ctxzero</a>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
     <a href="#disclosures">Disclosures</a>
     <a href="#about">About</a>
@@ -643,13 +643,10 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     <div class="grain" aria-hidden="true"></div>
     <div class="hero-t" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="who late" style="--d:.6s"><b>Luis Schlegel</b></p>
       <h1 id="heroTitle" aria-label="ctxzero"><span aria-hidden="true"><span class="ch" style="--i:0;--dx:-40;--r:-24">c</span><span class="ch" style="--i:1;--dx:30;--r:18">t</span><span class="ch" style="--i:2;--dx:-20;--r:-30">x</span><span class="ch zero" style="--i:3;--dx:50;--r:26">z</span><span class="ch zero" style="--i:4;--dx:-60;--r:-14">e</span><span class="ch zero" style="--i:5;--dx:24;--r:34">r</span><span class="ch zero" style="--i:6;--dx:-30;--r:-20">o</span></span></h1>
       <ul class="tagl late" style="--d:1.9s">
         <li>Penetration tester</li>
-        <li>CVE-2026-106933</li>
         <li>CPTS &middot; CWES</li>
-        <li>v1olet</li>
       </ul>
       <div class="hlinks late" style="--d:2.15s">
         <a class="w" href="#writeups">Writeups</a>
