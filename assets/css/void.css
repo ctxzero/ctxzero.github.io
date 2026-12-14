@@ -1,10 +1,10 @@
 /* ════════════════════════════════════════════════════════════
    VOID - the layer on top of the base styles.
-   Fraktur for the big words, glitch and decrypt for the small
+   A gothic display face for the big words, glitch and decrypt for the small
    ones, grain over everything, a cursor that gets pulled in.
    ════════════════════════════════════════════════════════════ */
-@font-face{font-family:'Void';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/fraktur-latin.woff2) format('woff2')}
-:root{--fr:'Void','UnifrakturMaguntia',serif}
+@font-face{font-family:'Void';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/display-latin.woff2) format('woff2')}
+:root{--fr:'Void','New Rocker',serif}
 
 /* ── grain over the whole page ── */
 .pgrain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
@@ -19,8 +19,8 @@
 
 /* ── headings: fraktur, with a slice glitch ── */
 .h2,.contact .big span{font-family:var(--fr);font-weight:400;font-stretch:normal;letter-spacing:0;line-height:.92}
-.h2{position:relative;font-size:clamp(68px,10vw,168px);padding-bottom:.08em}
-.contact .big span{font-size:clamp(84px,15vw,250px);line-height:.95}
+.h2{position:relative;font-size:clamp(58px,8.2vw,138px);padding-bottom:.06em}
+.contact .big span{font-size:clamp(76px,12.5vw,210px);line-height:.95}
 @media(hover:hover){.contact .big .dark{color:#333}}
 .h2::before,.h2::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
 .h2::before{clip-path:inset(18% 0 58% 0)}
@@ -41,11 +41,9 @@ html.js .rv.in{opacity:1;transform:none;filter:none}
 .mq{position:relative;z-index:2;overflow:hidden;padding:clamp(28px,4vw,56px) 0;border-block:1px solid var(--line);user-select:none;pointer-events:none}
 .mq-row{display:flex;width:max-content;white-space:nowrap;will-change:transform}
 .mq-row+.mq-row{margin-top:-.08em}
-.mq span{display:inline-flex;align-items:center;gap:.45em;padding-right:.45em;font-size:clamp(64px,10vw,170px);line-height:1;font-family:var(--fr);color:var(--fg)}
-.mq span em{font-style:normal;font-family:var(--sans);font-weight:900;font-stretch:122%;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #5a5a5a}
-.mq span s{text-decoration:none;font-family:var(--code);font-size:.16em;letter-spacing:.3em;color:var(--mut);align-self:center}
-.mq-row.b span{color:transparent;-webkit-text-stroke:1.5px #3a3a3a}
-.mq-row.b span em{-webkit-text-stroke-color:#2a2a2a}
+.mq span{display:inline-flex;align-items:center;gap:.4em;padding-right:.4em;font-size:clamp(64px,10vw,170px);line-height:1.05;font-family:var(--fr);color:var(--fg)}
+.mq span s{text-decoration:none;font-family:var(--fr);font-size:.4em;color:#3c3c3c}
+.mq-row.b span{color:transparent;-webkit-text-stroke:1.5px #444}
 
 /* ── statement: words light up as you read ── */
 .statement .w{transition:color .5s}
@@ -60,17 +58,6 @@ html.js .statement span .w.on{color:#6c6c6c}
 .wr:hover::before{transform:scaleY(1)}
 .wr .nm{font-family:var(--sans)}
 
-/* ── cursor ── */
-@media(hover:hover) and (pointer:fine){
-  html.cur,html.cur *{cursor:none!important}
-}
-.cd,.cr-ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;mix-blend-mode:difference;opacity:0;transition:opacity .3s}
-html.cur .cd,html.cur .cr-ring{opacity:1}
-.cd{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
-.cr-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #fff;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,opacity .3s}
-.cr-ring.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
-.cr-ring.txt{width:3px;height:30px;margin:-15px 0 0 -1.5px;border-radius:2px;background:#fff}
-.cr-ring.down{width:26px;height:26px;margin:-13px 0 0 -13px}
 
 /* ── HUD: where you are, how far down ── */
 .hud{position:fixed;left:var(--pad);bottom:22px;z-index:65;display:flex;align-items:center;gap:14px;font-family:var(--code);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;pointer-events:none;
@@ -80,9 +67,6 @@ html.cur .cd,html.cur .cr-ring{opacity:1}
 .hud .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--sp,0))}
 @media(max-width:700px){.hud{display:none}}
 
-/* ── hero: the last thing you see before the page ── */
-.inside{position:absolute;left:50%;top:50%;z-index:5;margin:0;translate:-50% -50%;font-family:var(--code);font-size:clamp(13px,1.1vw,16px);letter-spacing:.5em;text-transform:uppercase;color:#d9d9d9;white-space:nowrap;
-  opacity:calc((var(--p) - .78)*6);pointer-events:none}
 
 /* ── footer: one huge word, lit by the torch ── */
 .giant{position:relative;overflow:hidden;margin-top:clamp(24px,4vw,56px);height:calc(var(--gs,19vw)*.66);user-select:none}
@@ -103,7 +87,7 @@ html.cur .cd,html.cur .cr-ring{opacity:1}
 .cr:hover img,.cr-s:hover img{filter:none}
 
 /* ── tooling title in fraktur too ── */
-.tool h3{font-family:var(--fr);font-weight:400;font-stretch:normal;letter-spacing:0;font-size:clamp(60px,7vw,110px);line-height:.95}
+.tool h3{font-family:var(--fr);font-weight:400;font-stretch:normal;letter-spacing:0;font-size:clamp(52px,6vw,96px);line-height:.95}
 
 @media(prefers-reduced-motion:reduce){
   .pgrain{animation:none}
@@ -112,6 +96,20 @@ html.cur .cd,html.cur .cr-ring{opacity:1}
   html.js .statement .w{color:inherit}
 }
 
-/* ── the advisory sheet turns dark: invert, then rotate the hues back ── */
-.adv{filter:invert(1) hue-rotate(180deg) contrast(1.05);box-shadow:0 0 0 1px #d8d8d8,0 80px 160px -60px rgba(255,255,255,.35)}
-.adv img{filter:invert(1) hue-rotate(180deg)}
+
+/* ── kv extra line, linked stat ── */
+.kv-n{display:block;margin-top:4px;font-size:13.5px;font-weight:400;color:var(--mut)}
+a.stat{display:block;transition:opacity .3s}
+a.stat:hover .k{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+
+/* ── after the hole: sections unfold out of the dark as they arrive ── */
+html.js .sec>.wrap{transform-origin:50% 0;
+  transform:perspective(1500px) rotateX(calc((1 - var(--u,1))*48deg)) translateY(calc((1 - var(--u,1))*90px)) scale(calc(.9 + var(--u,1)*.1));
+  opacity:calc(.05 + var(--u,1)*.95);filter:brightness(calc(.3 + var(--u,1)*.7))}
+@media(max-width:700px){html.js .sec>.wrap{transform:perspective(1100px) rotateX(calc((1 - var(--u,1))*28deg)) translateY(calc((1 - var(--u,1))*50px))}}
+
+/* ── warp field behind everything after the hero ── */
+.warp{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.warp.on{opacity:1}
+
+@media(prefers-reduced-motion:reduce){html.js .sec>.wrap{transform:none;opacity:1;filter:none}.warp{display:none}}

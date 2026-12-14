@@ -60,17 +60,6 @@ function runCount(el){
 }
 onSeen($('#stats'),el=>el.querySelectorAll('[data-count]').forEach(runCount));
 
-/* ── advisory tilt + PoC status by date ── */
-(function(){
-  if(Date.now()>=Date.UTC(2026,9,30)){ const s=$('#pocStep'); s.classList.remove('wait'); s.classList.add('done'); $('#pocTxt').textContent='Released on WPScan, 30 October 2026'; }
-  const adv=$('#adv1'); if(!adv||RM||!FINE) return;
-  let raf=0, tx=0, ty=0;
-  adv.addEventListener('pointermove',e=>{ const r=adv.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
-    tx=(px-.5)*7; ty=(.5-py)*5; adv.style.setProperty('--gx',(px*100).toFixed(1)+'%'); adv.style.setProperty('--gy',(py*100).toFixed(1)+'%');
-    if(!raf) raf=requestAnimationFrame(()=>{ adv.style.setProperty('--ry',tx.toFixed(2)+'deg'); adv.style.setProperty('--rx',ty.toFixed(2)+'deg'); raf=0; });
-    adv.classList.add('tilting'); });
-  adv.addEventListener('pointerleave',()=>{ adv.classList.remove('tilting'); adv.style.setProperty('--rx','0deg'); adv.style.setProperty('--ry','0deg'); });
-})();
 
 /* ── capability accordion ── */
 $$('.acc-b').forEach(b=>b.addEventListener('click',()=>{
@@ -339,14 +328,4 @@ async function openNote(en){
 }
 loadList();
 
-/* ── for whoever opens devtools ── */
-const A='color:#fafafa;font-family:monospace;font-size:12px', D='color:#8c8c8c;font-family:monospace;font-size:12px';
-console.log('%c\n  ctxzero\n',A);
-console.log('%c  you opened devtools. obviously.\n  try: ctx0.whoami()  ctx0.cve()  ctx0.flag()',D);
-window.ctx0={
-  whoami(){ console.log('%c  ctxzero. penetration tester, europe.\n  web, network, active directory. CPTS, CWES, eJPT, CTI101, CLLMSE.',A); return '​'; },
-  cve(){ console.log('%c  CVE-2026-106933  Blaze Demo Importer <= 1.0.16\n  author+ stored XSS via SVG upload, CVSS 6.8\n  https://wpscan.com/vulnerability/4f85834c-30e4-451f-9616-70dc8eaf9c41/',A); return '​'; },
-  flag(){ console.log('%c  CTX0{y0u_n33d_th3_r1ght_l1ght}',A); console.log('%c  that one was free.',D); return '​'; },
-  hire(){ location.hash='#contact'; return 'discord: ctxzero'; }
-};
 })();

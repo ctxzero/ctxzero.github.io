@@ -32,7 +32,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraktur-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/display-latin.woff2" crossorigin />
 <link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 
@@ -614,7 +614,6 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 
 <header class="nav" id="nav">
   <nav class="nav-links" id="navLinks" aria-label="Sections">
-    <a href="#disclosures">Disclosures</a>
     <a href="#about">About</a>
     <a href="#work">Work</a>
     <a href="#writeups">Writeups</a>
@@ -626,7 +625,6 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 </header>
 
 <nav class="mmenu" id="mmenu" aria-label="Menu">
-  <a href="#disclosures">Disclosures</a>
   <a href="#about">About</a>
   <a href="#work">Work</a>
   <a href="#writeups">Writeups</a>
@@ -651,91 +649,17 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     <div class="hero-t" aria-hidden="true"></div>
     <div class="wrap">
       <h1 id="heroTitle" aria-label="ctxzero"><span aria-hidden="true"><span class="ch" style="--i:0;--dx:-40;--r:-24">c</span><span class="ch" style="--i:1;--dx:30;--r:18">t</span><span class="ch" style="--i:2;--dx:-20;--r:-30">x</span><span class="ch zero" style="--i:3;--dx:50;--r:26">z</span><span class="ch zero" style="--i:4;--dx:-60;--r:-14">e</span><span class="ch zero" style="--i:5;--dx:24;--r:34">r</span><span class="ch zero" style="--i:6;--dx:-30;--r:-20">o</span></span></h1>
-      <p class="hline late" style="--d:1.75s">Breaking in.<br />Lately also figuring out how others got in.</p>
+      <p class="hline late" style="--d:1.75s">Offensive security by trade.<br />Lately also the blue side: logs, memory, malware.</p>
       <ul class="tagl late" style="--d:1.95s">
         <li>Penetration tester</li>
         <li>CPTS &middot; CWES</li>
       </ul>
       <div class="hlinks late" style="--d:2.15s">
         <a class="w" href="#writeups">Writeups</a>
-        <a href="#disclosures">CVE</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
-    <p class="inside" aria-hidden="true">you're in.</p>
     <div class="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
-  </div>
-</section>
-
-<!-- ═════════════ DISCLOSURES ═════════════
-     To add another advisory: duplicate the <article class="adv"> block,
-     update the text, the --at marker (score x 10 %) and the links. -->
-<section class="sec" id="disclosures" aria-labelledby="discTitle">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2" id="discTitle">Disclosures</h2>
-      <p>Found, reported, credited.</p>
-    </div>
-    <div class="stage">
-      <article class="adv io" id="adv1" aria-labelledby="advTitle">
-        <div class="adv-top">
-          <span class="cve-id">CVE-2026-106933</span>
-          <span class="pill sev">Medium, 6.8</span>
-          <span class="pill nofix">No fix available</span>
-          <span class="pill ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Verified by WPScan</span>
-        </div>
-
-        <h3 id="advTitle">Blaze Demo Importer <span style="white-space:nowrap">&le; 1.0.16</span></h3>
-        <p class="sub">Stored cross-site scripting through SVG upload, reachable from the Author role.</p>
-
-        <div class="adv-grid">
-          <div>
-            <p class="sum">The WordPress plugin registers the SVG MIME type for the media library unconditionally and never sanitises uploaded SVG files. Any account with the Author role or higher can upload a crafted SVG that runs JavaScript in the browser of whoever opens the file, including administrators.</p>
-            <dl class="facts-tbl">
-              <dt>Plugin</dt><dd><code>blaze-demo-importer</code></dd>
-              <dt>Affected</dt><dd>1.0.16 and earlier</dd>
-              <dt>Weakness</dt><dd>CWE-79, cross-site scripting</dd>
-              <dt>Credit</dt><dd>ctxzero</dd>
-            </dl>
-          </div>
-
-          <div>
-            <div class="cvss-h">
-              <div class="score">6.8<small>/ 10</small></div>
-              <div class="lbl">CVSS 3.1 base score<br>Medium severity</div>
-            </div>
-            <div class="scale" style="--at:68%" role="img" aria-label="CVSS 6.8 on a scale from 0 to 10">
-              <span></span><span></span><span></span><span></span><i class="mk"></i>
-            </div>
-            <div class="scale-l" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span><span>Crit.</span></div>
-            <div class="vec">
-              <div><span>Attack vector</span><b>Network</b></div>
-              <div><span>Complexity</span><b>Low</b></div>
-              <div><span>Privileges</span><b>High</b></div>
-              <div><span>User interaction</span><b>Required</b></div>
-              <div><span>Confidentiality</span><b class="h">High</b></div>
-              <div><span>Integrity</span><b class="h">High</b></div>
-              <div><span>Availability</span><b class="h">High</b></div>
-              <div><span>Scope</span><b>Unchanged</b></div>
-            </div>
-            <div class="vec-raw">AV:N/AC:L/PR:H/UI:R/S:U/C:H/I:H/A:H</div>
-          </div>
-        </div>
-
-        <ol class="tl">
-          <li class="done"><b>Found and reported</b><span>Submitted to WPScan</span></li>
-          <li class="done"><b>Verified, CVE assigned</b><span>Added to the WPScan database, October 2026</span></li>
-          <li class="wait" id="pocStep"><b>Proof of concept public</b><span id="pocTxt">Held back until 30 October 2026</span></li>
-        </ol>
-
-        <div class="adv-foot">
-          <p class="fix"><b>Mitigation:</b> no patched release exists yet. Deactivate and remove the plugin, or restrict who holds Author-level accounts and block SVG uploads until a fix ships.</p>
-          <a class="btn btn-ink" href="https://wpscan.com/vulnerability/4f85834c-30e4-451f-9616-70dc8eaf9c41/" target="_blank" rel="noopener">Read on WPScan<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="btn btn-line" href="https://www.cve.org/CVERecord?id=CVE-2026-106933" target="_blank" rel="noopener">CVE record<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        </div>
-        <p class="adv-id">WPVDB 4f85834c-30e4-451f-9616-70dc8eaf9c41</p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -748,23 +672,24 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     </div>
     <div class="about">
       <div>
-        <p class="statement">Pentester, CTF player, <span>and lately the one reading the memory dump afterwards.</span></p>
+        <p class="statement">Pentester and CTF player, <span>who got curious about what the other side sees.</span></p>
         <div class="about-copy">
           <p>Most of my time goes into Hack The Box, CTFs with v1olet and whatever target looks interesting that week. Some of it turns into a writeup, when it was worth writing down.</p>
-          <p>Right now that's mostly DFIR: memory dumps, disk images, Sherlocks. Seeing what gets left behind is the other half of breaking in.</p>
+          <p>Right now I'm deep in blue team work: SOC and log analysis, DFIR, malware analysis. I'm preparing for the HTB CDSA.</p>
         </div>
       </div>
       <dl class="kv">
         <div><dt>Focus</dt><dd>Web, network, Active Directory</dd></div>
                 <div><dt>Research</dt><dd>Whatever is interesting</dd></div>
-        <div><dt>Currently</dt><dd>DFIR</dd></div>
+        <div><dt>CVE</dt><dd><a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-106933" target="_blank" rel="noopener">CVE-2026-106933</a><span class="kv-n">Stored XSS via SVG upload in the WordPress plugin Blaze Demo Importer</span></dd></div>
+        <div><dt>Currently</dt><dd>Blue team, CDSA prep</dd></div>
         <div><dt>Team</dt><dd>Co-captain at <a class="link" href="https://v1olet.xyz" target="_blank" rel="noopener">v1olet</a></dd></div>
       </dl>
     </div>
     <div class="stats io" id="stats">
       <div class="stat"><div class="n" id="statWu" data-count="9">9</div><div class="k">Writeups</div></div>
       <div class="stat"><div class="n" data-count="5">5</div><div class="k">Certifications</div></div>
-      <div class="stat"><div class="n" data-count="1">1</div><div class="k">CVE credited</div></div>
+      <a class="stat" href="https://www.cve.org/CVERecord?id=CVE-2026-106933" target="_blank" rel="noopener"><div class="n" data-count="1">1</div><div class="k">CVE credited</div></a>
       <div class="stat"><div class="n" data-count="2"><span>2</span><sup>nd</sup></div><div class="k">Best CTF finish, twice</div></div>
     </div>
   </div>
@@ -772,8 +697,8 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 
 <!-- ═════════════ MARQUEE ═════════════ -->
 <div class="mq" aria-hidden="true">
-  <div class="mq-row a"><span>ctxzero <em>BREAKING IN</em> <s>//</s></span><span>ctxzero <em>BREAKING IN</em> <s>//</s></span><span>ctxzero <em>BREAKING IN</em> <s>//</s></span><span>ctxzero <em>BREAKING IN</em> <s>//</s></span></div>
-  <div class="mq-row b"><span>Dfir <em>PENTEST</em> <s>//</s></span><span>Dfir <em>PENTEST</em> <s>//</s></span><span>Dfir <em>PENTEST</em> <s>//</s></span><span>Dfir <em>PENTEST</em> <s>//</s></span></div>
+  <div class="mq-row a"><span>Offense <s>//</s></span><span>Offense <s>//</s></span><span>Offense <s>//</s></span><span>Offense <s>//</s></span><span>Offense <s>//</s></span><span>Offense <s>//</s></span></div>
+  <div class="mq-row b"><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span></div>
 </div>
 
 <!-- ═════════════ WORK ═════════════ -->
@@ -913,7 +838,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 </section>
 
 <div class="mq" aria-hidden="true">
-  <div class="mq-row a"><span>Say hi <em>DISCORD</em> <s>//</s></span><span>Say hi <em>DISCORD</em> <s>//</s></span><span>Say hi <em>DISCORD</em> <s>//</s></span><span>Say hi <em>DISCORD</em> <s>//</s></span></div>
+  <div class="mq-row a"><span>ctxzero <s>//</s></span><span>ctxzero <s>//</s></span><span>ctxzero <s>//</s></span><span>ctxzero <s>//</s></span><span>ctxzero <s>//</s></span><span>ctxzero <s>//</s></span></div>
 </div>
 
 <!-- ═════════════ CONTACT ═════════════ -->
@@ -931,7 +856,6 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     <footer class="footer">
       <span>&copy; 2026 ctxzero</span>
       <span class="clock" id="clock">--:--:-- UTC</span>
-      <span>No framework</span>
     </footer>
   </div>
   <div class="giant" aria-hidden="true"><span class="g-d">ctxzero</span><span class="g-l">ctxzero</span></div>
