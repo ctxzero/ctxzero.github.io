@@ -87,7 +87,7 @@ onSeen($('#term'),term=>{ const lines=[...term.querySelectorAll('.ln')];
 
 /* ── clock + contact ── */
 (function(){ const c=$('#clock'); const tick=()=>{ c.textContent=new Date().toISOString().slice(11,19)+' UTC'; }; tick(); setInterval(tick,1000); })();
-$('#discordBtn').addEventListener('click',()=>copy('ctxzero','Discord name'));
+$$('#discordBtn,[data-discord]').forEach(b=>b.addEventListener('click',()=>copy('ctxzero','Discord name')));
 
 /* ══════════════════════════════════════════════════════════
    HERO: the vortex
