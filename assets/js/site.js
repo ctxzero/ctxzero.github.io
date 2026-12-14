@@ -107,7 +107,7 @@ $$('#discordBtn,[data-discord]').forEach(b=>b.addEventListener('click',()=>copy(
   function layout(){
     W=stage.clientWidth; H=stage.clientHeight;
     const wide=/wide/.test(img.currentSrc||''), {HX,HY,HR,FX,FEET}=GEO[wide?'wide':'tall'];
-    const iw=img.naturalWidth||(wide?1920:1080), ih=img.naturalHeight||(wide?1080:1918);
+    const iw=img.naturalWidth||(wide?2560:1080), ih=img.naturalHeight||(wide?1440:1918);
     /* cover the stage, and be wide enough that the figure can sit on the centre line */
     const sc=Math.max(W/iw,H/ih,(W/2)/(FX*iw),(W/2)/((1-FX)*iw)), dw=iw*sc, dh=ih*sc;
     const left=clamp(W/2-FX*dw,W-dw,0);
