@@ -75,7 +75,6 @@ onSeen($('#term'),term=>{ const lines=[...term.querySelectorAll('.ln')];
   lines.forEach((l,i)=>setTimeout(()=>l.classList.add('sh'),i===0?0:420+i*70)); });
 
 /* ── clock + contact ── */
-(function(){ const c=$('#clock'); const tick=()=>{ c.textContent=new Date().toISOString().slice(11,19)+' UTC'; }; tick(); setInterval(tick,1000); })();
 $$('#discordBtn,[data-discord]').forEach(b=>b.addEventListener('click',()=>copy('ctxzero','Discord name')));
 
 /* ══════════════════════════════════════════════════════════

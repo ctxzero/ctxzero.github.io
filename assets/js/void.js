@@ -93,23 +93,6 @@ rv($('.contact .lede'),.1);
 
 
 
-/* ── HUD: section + depth ── */
-(function(){
-  const hud=document.createElement('div'); hud.className='hud'; hud.setAttribute('aria-hidden','true');
-  hud.innerHTML='<span class="hs">void</span><span class="bar"><i></i></span><span class="hp">000</span>';
-  document.body.appendChild(hud);
-  const hs=hud.querySelector('.hs'), hp=hud.querySelector('.hp'), bar=hud.querySelector('.bar'), hero=$('#hero');
-  const secs=SECS.map(id=>document.getElementById(id)).filter(Boolean);
-  let cur='', q=false;
-  function upd(){ q=false;
-    const y=scrollY, max=document.documentElement.scrollHeight-innerHeight, p=max>0?y/max:0;
-    hud.classList.toggle('on',!hero||y>hero.offsetHeight-innerHeight*.6);
-    hp.textContent=String(Math.round(p*100)).padStart(3,'0'); bar.style.setProperty('--sp',p.toFixed(3));
-    let name='void'; secs.forEach(s=>{ if(s.getBoundingClientRect().top<innerHeight*.5) name=s.id; });
-    if(name!==cur){ cur=name; hs.textContent=name; scramble(hs,{dur:500}); delete hs.dataset.final; }
-  }
-  addEventListener('scroll',()=>{ if(!q){ q=true; requestAnimationFrame(upd); } },{passive:true}); upd();
-})();
 
 /* ── the footer word is sized to fill the width exactly ── */
 (function(){ const g=$('.giant'); if(!g) return; const sp=g.querySelector('.g-d');
@@ -164,9 +147,26 @@ rv($('.contact .lede'),.1);
     requestAnimationFrame(frame);
   }
   const start=()=>{ if(alive) return; alive=true; last=0; requestAnimationFrame(frame); }, stop=()=>{ alive=false; };
-  function check(){ const past=!hero||scrollY>hero.offsetHeight-innerHeight*.5; cv.classList.toggle('on',past); const ab=$('.abyss'); ab&&ab.classList.toggle('on',past);
+  function check(){ const past=!hero||scrollY>hero.offsetHeight-innerHeight*.5; cv.classList.toggle('on',past);
     (past&&!document.hidden)?start():stop(); }
   size(); addEventListener('resize',size,{passive:true});
   addEventListener('scroll',check,{passive:true}); document.addEventListener('visibilitychange',check); check();
+})();
+
+/* ── the vortex behind the page comes up out of the hero's black, tied to scroll ── */
+(function(){
+  const ab=$('.abyss'), hero=$('#hero'); if(!ab||!hero) return;
+  let q=false;
+  function upd(){ q=false;
+    /* follows the hero's own progress: the vortex appears while the hero fades out */
+    const p=parseFloat(hero.style.getPropertyValue('--p'))||0;
+    const t=Math.min(1,Math.max(0,(p-.72)/.28));
+    const e=t*t*(3-2*t);
+    ab.style.opacity=(e*.2).toFixed(3);
+    if(!RM) ab.style.scale=(1+(1-e)*1.8).toFixed(3);
+    const w=$('.warp'); if(w) w.style.opacity=e.toFixed(3);
+  }
+  addEventListener('scroll',()=>{ if(!q){ q=true; requestAnimationFrame(upd); } },{passive:true});
+  addEventListener('resize',upd,{passive:true}); upd();
 })();
 })();
