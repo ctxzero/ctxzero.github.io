@@ -609,13 +609,14 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
+<div class="abyss" aria-hidden="true"><img src="assets/abyss.webp" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
 <div class="torch" id="torch" aria-hidden="true"></div>
 <div class="pgrain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <nav class="nav-links" id="navLinks" aria-label="Sections">
     <a href="#about">About</a>
-    <a href="#work">Work</a>
+    <a href="#blog">Blog</a>
     <a href="#writeups">Writeups</a>
     <a href="#team">Team</a>
     <a href="#credentials">Credentials</a>
@@ -626,7 +627,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 
 <nav class="mmenu" id="mmenu" aria-label="Menu">
   <a href="#about">About</a>
-  <a href="#work">Work</a>
+  <a href="#blog">Blog</a>
   <a href="#writeups">Writeups</a>
   <a href="#team">Team</a>
   <a href="#credentials">Credentials</a>
@@ -649,7 +650,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     <div class="hero-t" aria-hidden="true"></div>
     <div class="wrap">
       <h1 id="heroTitle" aria-label="ctxzero"><span aria-hidden="true"><span class="ch" style="--i:0;--dx:-40;--r:-24">c</span><span class="ch" style="--i:1;--dx:30;--r:18">t</span><span class="ch" style="--i:2;--dx:-20;--r:-30">x</span><span class="ch zero" style="--i:3;--dx:50;--r:26">z</span><span class="ch zero" style="--i:4;--dx:-60;--r:-14">e</span><span class="ch zero" style="--i:5;--dx:24;--r:34">r</span><span class="ch zero" style="--i:6;--dx:-30;--r:-20">o</span></span></h1>
-      <p class="hline late" style="--d:1.75s">Offensive security by trade.<br />Lately also the blue side: logs, memory, malware.</p>
+      <p class="hline late" style="--d:1.75s">offsec <span class="sl">//</span> blue team</p>
       <ul class="tagl late" style="--d:1.95s">
         <li>Penetration tester</li>
         <li>CPTS &middot; CWES</li>
@@ -701,40 +702,14 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   <div class="mq-row b"><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span><span>Defense <s>//</s></span></div>
 </div>
 
-<!-- ═════════════ WORK ═════════════ -->
-<section class="sec" id="work" aria-labelledby="workTitle">
+<!-- ═════════════ BLOG ═════════════ -->
+<section class="sec" id="blog" aria-labelledby="blogTitle">
   <div class="wrap">
     <div class="head">
-      <h2 class="h2" id="workTitle">What I test</h2>
-      
+      <h2 class="h2" id="blogTitle">Blog</h2>
+      <p>Space for a future blog ;)</p>
     </div>
-    <div class="acc" id="acc">
-      <div class="acc-i open">
-        <button class="acc-b" type="button" aria-expanded="true" aria-controls="acc-web"><span class="t">Web apps</span><span class="c">11 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-web"><div><div class="techs"><div class="tech"><b>SQL injection</b></div><div class="tech"><b>Cross-site scripting</b></div><div class="tech"><b>File upload</b></div><div class="tech"><b>SSRF</b></div><div class="tech"><b>IDOR and BOLA</b></div><div class="tech"><b>Auth bypass</b></div><div class="tech"><b>SSTI</b></div><div class="tech"><b>Command injection</b></div><div class="tech"><b>LFI and traversal</b></div><div class="tech"><b>Prototype pollution</b></div><div class="tech"><b>PHP object injection</b></div><div class="tech more"><b>And more</b><span>Deserialisation beyond PHP, CORS and cache poisoning, request smuggling, XXE, race conditions, business-logic abuse.</span></div></div></div></div>
-      </div>
-      <div class="acc-i">
-        <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-ad"><span class="t">Active Directory</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-ad"><div><div class="techs"><div class="tech"><b>BloodHound</b></div><div class="tech"><b>Kerberoasting</b></div><div class="tech"><b>AS-REP roasting</b></div><div class="tech"><b>NTLM relay</b></div><div class="tech"><b>ADCS abuse</b></div><div class="tech"><b>DCSync</b></div><div class="tech"><b>Delegation abuse</b></div><div class="tech"><b>ACL abuse</b></div><div class="tech more"><b>And more</b><span>Silver and golden tickets, shadow credentials, GPO abuse, LAPS and gMSA reads, trust and cross-forest paths.</span></div></div></div></div>
-      </div>
-      <div class="acc-i">
-        <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-net"><span class="t">Network</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-net"><div><div class="techs"><div class="tech"><b>Service enumeration</b></div><div class="tech"><b>SMB and RPC</b></div><div class="tech"><b>Pivoting</b></div><div class="tech"><b>Tunneling</b></div><div class="tech"><b>Lateral movement</b></div><div class="tech"><b>Linux privesc</b></div><div class="tech"><b>Windows privesc</b></div><div class="tech"><b>Password attacks</b></div><div class="tech more"><b>And more</b><span>SNMP and NFS, LDAP and MSSQL, printer and IoT footholds, VPN and RDP exposure, port forwarding through jump hosts.</span></div></div></div></div>
-      </div>
-      <div class="acc-i">
-        <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-recon"><span class="t">Recon</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-recon"><div><div class="techs"><div class="tech"><b>Nmap and RustScan</b></div><div class="tech"><b>Subdomain enumeration</b></div><div class="tech"><b>Content discovery</b></div><div class="tech"><b>Vhost fuzzing</b></div><div class="tech"><b>DNS enumeration</b></div><div class="tech"><b>OSINT</b></div><div class="tech"><b>Service fingerprinting</b></div><div class="tech"><b>User and email enumeration</b></div><div class="tech more"><b>And more</b><span>Certificate transparency, ASN and IP-range mapping, cloud-storage discovery, JS-bundle mining for hidden endpoints.</span></div></div></div></div>
-      </div>
-      <div class="acc-i">
-        <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-post"><span class="t">Post-exploitation</span><span class="c">8 techniques</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-post"><div><div class="techs"><div class="tech"><b>Credential dumping</b></div><div class="tech"><b>Persistence</b></div><div class="tech"><b>Impact demonstration</b></div><div class="tech"><b>Exfiltration simulation</b></div><div class="tech"><b>Artifact cleanup</b></div><div class="tech"><b>Reporting</b></div><div class="tech"><b>Evidence capture</b></div><div class="tech"><b>Scope discipline</b></div><div class="tech more"><b>And more</b><span>Log review for what a defender would have seen, detection notes, retest cycles, remediation walkthroughs with the dev team.</span></div></div></div></div>
-      </div>
-      <div class="acc-i">
-        <button class="acc-b" type="button" aria-expanded="false" aria-controls="acc-tool"><span class="t">Tooling</span><span class="c">8 tools</span><span class="pm" aria-hidden="true"></span></button>
-        <div class="acc-p" id="acc-tool"><div><div class="techs"><div class="tech"><b>Python</b></div><div class="tech"><b>Bash</b></div><div class="tech"><b>PowerShell</b></div><div class="tech"><b>Exploit PoCs</b></div><div class="tech"><b>Automation</b></div><div class="tech"><b>Burp Suite</b></div><div class="tech"><b>Impacket</b></div><div class="tech"><b>Wordlist crafting</b></div><div class="tech more"><b>And more</b><span>Ffuf and feroxbuster, netexec, sqlmap where it earns its place, Nuclei templates, Ghidra for the occasional binary.</span></div></div></div></div>
-      </div>
-    </div>
-
+    <div class="void-ls" aria-hidden="true"><span class="p">ctxzero@void</span>:<span class="d">~/blog</span>$ ls -la<br /><span class="m">total 0</span><br /><span class="p">ctxzero@void</span>:<span class="d">~/blog</span>$ <i class="caret"></i></div>
   </div>
 </section>
 

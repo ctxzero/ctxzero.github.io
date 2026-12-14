@@ -32,7 +32,7 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{
 function rv(el,delay){ if(!el) return; el.classList.add('rv'); if(delay) el.style.setProperty('--rd',delay); seen.observe(el); }
 
 /* ── section labels + headings ── */
-const SECS=['about','work','writeups','team','credentials','contact'];
+const SECS=['about','blog','writeups','team','credentials','contact'];
 SECS.forEach((id,i)=>{
   const sec=document.getElementById(id); if(!sec) return;
   const h=sec.querySelector('.h2,.big'); if(!h) return;
@@ -49,7 +49,7 @@ SECS.forEach((id,i)=>{
 $$('.head p').forEach(el=>rv(el,.15));
 rv($('.about>div:first-child'),0); rv($('.kv'),.15);
 $$('.stat').forEach((el,i)=>rv(el,i*.08));
-$$('.acc-i').forEach((el,i)=>rv(el,i*.05));
+rv($('.void-ls'),.2);
 $$('.tool>div').forEach((el,i)=>rv(el,i*.15));
 $$('.ev').forEach((el,i)=>rv(el,i*.08));
 $$('.cr,.cr-s').forEach((el,i)=>rv(el,i*.07));
@@ -95,8 +95,6 @@ rv($('.contact .lede'),.1);
 /* ── nav + writeup names decrypt on hover ── */
 if(FINE&&!RM){
   $$('.nav-links a,.nav .ct').forEach(a=>a.addEventListener('mouseenter',()=>scramble(a,{dur:450})));
-  document.addEventListener('mouseover',e=>{ const w=e.target.closest('.wr'); if(!w||w._h) return; w._h=1;
-    const n=w.querySelector('.nm'); n&&scramble(n,{dur:500}); w.addEventListener('mouseleave',()=>{ w._h=0; },{once:true}); });
 }
 
 /* ── HUD: section + depth ── */
@@ -170,7 +168,7 @@ if(FINE&&!RM){
     requestAnimationFrame(frame);
   }
   const start=()=>{ if(alive) return; alive=true; last=0; requestAnimationFrame(frame); }, stop=()=>{ alive=false; };
-  function check(){ const past=!hero||scrollY>hero.offsetHeight-innerHeight*.5; cv.classList.toggle('on',past);
+  function check(){ const past=!hero||scrollY>hero.offsetHeight-innerHeight*.5; cv.classList.toggle('on',past); const ab=$('.abyss'); ab&&ab.classList.toggle('on',past);
     (past&&!document.hidden)?start():stop(); }
   size(); addEventListener('resize',size,{passive:true});
   addEventListener('scroll',check,{passive:true}); document.addEventListener('visibilitychange',check); check();

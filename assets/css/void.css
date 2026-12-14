@@ -113,3 +113,47 @@ html.js .sec>.wrap{transform-origin:50% 0;
 .warp.on{opacity:1}
 
 @media(prefers-reduced-motion:reduce){html.js .sec>.wrap{transform:none;opacity:1;filter:none}.warp{display:none}}
+
+/* ════════════════════════════════════════════════════════════
+   CONTINUITY - the rest of the page lives inside the hole.
+   ════════════════════════════════════════════════════════════ */
+
+/* the name in the same face as everything else */
+.hero h1{font-family:var(--fr);font-weight:400;font-stretch:normal;letter-spacing:0;line-height:.9;font-size:clamp(76px,9.6vw,184px)}
+.hero h1 .zero{color:var(--fg);-webkit-text-stroke:0}
+.hline .sl{color:#7a7a7a;margin:0 .35em;font-family:var(--code);font-size:.8em}
+.hline{font-family:var(--code);font-size:clamp(15px,1.15vw,18px);letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+
+/* the vortex, slowed down and far away, behind every section */
+.abyss{position:fixed;left:50%;top:50%;z-index:0;width:max(170vmax,1600px);aspect-ratio:16/9;translate:-50% -50%;pointer-events:none;
+  opacity:0;transition:opacity 1.6s;
+  -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
+.abyss.on{opacity:.16}
+.abyss img{width:100%;height:100%;max-width:none;transform-origin:69.8% 31.2%;animation:abyss 260s linear infinite}
+@keyframes abyss{to{transform:rotate(-360deg)}}
+.warp{z-index:1}
+
+/* headings carry a piece of the hero: the streaks around the hole */
+.h2,.tool h3,.stat .n,.mq-row.a span{background:url(../tex.webp) 0% 50%/240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:texdrift 24s ease-in-out infinite alternate}
+.stat .n sup{-webkit-text-fill-color:var(--mut)}
+@keyframes texdrift{to{background-position:28% 60%}}
+.h2::before{color:var(--fg)}
+.mq span s{-webkit-text-fill-color:#3c3c3c}
+
+/* light, like in the hero: a glow behind every heading */
+.head{position:relative}
+.head::before{content:"";position:absolute;left:-12%;top:-70%;width:70%;height:240%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);filter:blur(10px)}
+
+/* writeups read like the rest of the big type */
+.wr .nm{font-family:var(--fr);font-weight:400;font-stretch:normal;letter-spacing:.01em;font-size:clamp(28px,3vw,44px)}
+
+/* the empty blog */
+.void-ls{font-family:var(--code);font-size:clamp(15px,1.4vw,19px);line-height:2;color:var(--mut);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.void-ls .p{color:var(--fg)}
+.void-ls .d{color:#9a9a9a}
+.void-ls .m{color:#5a5a5a}
+.void-ls .caret{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:var(--fg);animation:blink 1s steps(1) infinite}
+
+@media(prefers-reduced-motion:reduce){.abyss img,.h2,.tool h3,.stat .n,.mq-row.a span{animation:none}}
