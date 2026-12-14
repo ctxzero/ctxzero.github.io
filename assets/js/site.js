@@ -88,8 +88,6 @@ onSeen($('#term'),term=>{ const lines=[...term.querySelectorAll('.ln')];
 /* ── clock + contact ── */
 (function(){ const c=$('#clock'); const tick=()=>{ c.textContent=new Date().toISOString().slice(11,19)+' UTC'; }; tick(); setInterval(tick,1000); })();
 $('#discordBtn').addEventListener('click',()=>copy('ctxzero','Discord name'));
-(function(){ const btn=$('#mailBtn'), sub=$('#mailSub'), MAIL=['ctxzero.pentest','gmail.com'].join('@'); let shown=false;
-  btn.addEventListener('click',()=>{ if(!shown){ sub.textContent=MAIL; shown=true; const m=$('#mailTo'); m.href='mailto:'+MAIL; m.hidden=false; say('Click again to copy the address'); } else copy(MAIL,'E-mail'); }); })();
 
 /* ══════════════════════════════════════════════════════════
    HERO: the vortex
@@ -102,17 +100,19 @@ $('#discordBtn').addEventListener('click',()=>copy('ctxzero','Discord name'));
   const hero=heroEl, stage=hero&&hero.querySelector('.stage-h'), img=$('#vxImg'), cv=$('#dust');
   if(!hero||!stage) return;
   /* where the hole and the figure sit in the source image (fractions), and the CSS object-position */
-  const HX=.546, HY=.42, HR=.118, FX=.391, FEET=.585;
+  /* hole centre, hole radius (of width), figure x, feet y: as fractions of each image */
+  const GEO={wide:{HX:.698,HY:.312,HR:.151,FX:.5,FEET:.98}, tall:{HX:.546,HY:.42,HR:.118,FX:.391,FEET:.585}};
   let W=0, H=0, ox=0, oy=0, hr=60, p=0;
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   function layout(){
     W=stage.clientWidth; H=stage.clientHeight;
-    const iw=img.naturalWidth||736, ih=img.naturalHeight||1307;
+    const wide=/wide/.test(img.currentSrc||''), {HX,HY,HR,FX,FEET}=GEO[wide?'wide':'tall'];
+    const iw=img.naturalWidth||(wide?1920:1080), ih=img.naturalHeight||(wide?1080:1918);
     /* cover the stage, and be wide enough that the figure can sit on the centre line */
     const sc=Math.max(W/iw,H/ih,(W/2)/(FX*iw),(W/2)/((1-FX)*iw)), dw=iw*sc, dh=ih*sc;
     const left=clamp(W/2-FX*dw,W-dw,0);
     const mid=((HY*dh-HR*dw)+FEET*dh)/2, top=clamp(H*.5-mid,H-dh,0);
-    Object.assign(img.style,{width:dw+'px',height:dh+'px',left:left+'px',top:top+'px',right:'auto',bottom:'auto',objectFit:'fill'});
+    Object.assign(img.style,{width:dw+'px',height:dh+'px',left:left+'px',top:top+'px',right:'auto',bottom:'auto',objectFit:'fill',transformOrigin:(HX*100)+'% '+(HY*100)+'%'});
     ox=left+HX*dw; oy=top+HY*dh; hr=HR*dw;
     hero.style.setProperty('--ox',ox.toFixed(1)+'px'); hero.style.setProperty('--oy',oy.toFixed(1)+'px');
     if(dust) dust.resize();
@@ -126,7 +126,7 @@ $('#discordBtn').addEventListener('click',()=>copy('ctxzero','Discord name'));
   addEventListener('scroll',()=>{ if(sq) return; sq=true; requestAnimationFrame(()=>{ progress(); sq=false; }); },{passive:true});
   let lw=innerWidth, lh=innerHeight;
   addEventListener('resize',()=>{ if(innerWidth===lw&&Math.abs(innerHeight-lh)<120) return; lw=innerWidth; lh=innerHeight; layout(); progress(); },{passive:true});
-  img.complete?0:img.addEventListener('load',()=>{ layout(); },{once:true});
+  img.addEventListener('load',()=>{ layout(); progress(); });
 
   /* dust */
   const dust=(RM||!cv.getContext)?null:(function(){
@@ -344,9 +344,9 @@ const A='color:#fafafa;font-family:monospace;font-size:12px', D='color:#8c8c8c;f
 console.log('%c\n  ctxzero\n',A);
 console.log('%c  you opened devtools. obviously.\n  try: ctx0.whoami()  ctx0.cve()  ctx0.flag()',D);
 window.ctx0={
-  whoami(){ console.log('%c  ctxzero, Luis Schlegel. penetration tester and security researcher, Europe.\n  web, network, active directory. CPTS, CWES, eJPT, CTI101, CLLMSE.\n  open to opportunities: ctxzero.pentest@gmail.com',A); return '​'; },
+  whoami(){ console.log('%c  ctxzero. penetration tester, europe.\n  web, network, active directory. CPTS, CWES, eJPT, CTI101, CLLMSE.',A); return '​'; },
   cve(){ console.log('%c  CVE-2026-106933  Blaze Demo Importer <= 1.0.16\n  author+ stored XSS via SVG upload, CVSS 6.8\n  https://wpscan.com/vulnerability/4f85834c-30e4-451f-9616-70dc8eaf9c41/',A); return '​'; },
   flag(){ console.log('%c  CTX0{y0u_n33d_th3_r1ght_l1ght}',A); console.log('%c  that one was free.',D); return '​'; },
-  hire(){ location.hash='#contact'; return 'see you in the inbox.'; }
+  hire(){ location.hash='#contact'; return 'discord: ctxzero'; }
 };
 })();
