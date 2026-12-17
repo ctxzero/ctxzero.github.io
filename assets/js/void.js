@@ -32,7 +32,7 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{
 function rv(el,delay){ if(!el) return; el.classList.add('rv'); if(delay) el.style.setProperty('--rd',delay); seen.observe(el); }
 
 /* ── section labels + headings ── */
-const SECS=['about','blog','writeups','team','credentials','contact'];
+const SECS=['about','writeups','blog','team','credentials','contact'];
 SECS.forEach((id,i)=>{
   const sec=document.getElementById(id); if(!sec) return;
   const h=sec.querySelector('.h2,.big'); if(!h) return;
@@ -159,8 +159,8 @@ rv($('.contact .lede'),.1);
   let q=false;
   function upd(){ q=false;
     /* starts only once the hero has gone fully black, then comes up out of it over about a screen */
-    const vh=innerHeight, start=hero.offsetTop+hero.offsetHeight-vh;
-    const t=Math.min(1,Math.max(0,(scrollY-start)/(vh*.95)));
+    const vh=innerHeight, start=hero.offsetTop+hero.offsetHeight-vh*1.12;
+    const t=Math.min(1,Math.max(0,(scrollY-start)/(vh*.7)));
     const e=t*t*t*(t*(t*6-15)+10);
     ab.style.opacity=(e*.2).toFixed(3);
     if(!RM) ab.style.scale=(1+(1-e)*.18).toFixed(3);
@@ -168,5 +168,13 @@ rv($('.contact .lede'),.1);
   }
   addEventListener('scroll',()=>{ if(!q){ q=true; requestAnimationFrame(upd); } },{passive:true});
   addEventListener('resize',upd,{passive:true}); upd();
+})();
+
+/* ── reader: mark the answer lines so they stand out ── */
+(function(){
+  const body=$('#rBody'); if(!body) return;
+  const tag=()=>body.querySelectorAll('p').forEach(p=>{ const f=p.firstElementChild;
+    if(!p.classList.contains('ans')&&/^\s*answer\s*:?/i.test(p.textContent)&&(!f||f.tagName==='STRONG'||p.textContent.trim().toLowerCase().startsWith('answer'))) p.classList.add('ans'); });
+  new MutationObserver(tag).observe(body,{childList:true,subtree:true});
 })();
 })();

@@ -35,8 +35,8 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/display-latin.woff2" crossorigin />
-<link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-<link rel="preload" as="image" href="assets/hero-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero-wide-1920.webp" imagesrcset="assets/hero-wide-1920.webp 1920w, assets/hero-wide.webp 2560w" imagesizes="100vw" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero-tall.webp" imagesrcset="assets/hero-tall-900.webp 900w, assets/hero-tall.webp 1080w" imagesizes="100vw" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"ctxzero","url":"https://www.ctxzero.dev/","jobTitle":"Penetration Tester","image":"https://www.ctxzero.dev/assets/og-v6.jpg","description":"offsec // dfir. Pentester and CTF player, deep in blue team work: SOC and log analysis, DFIR, malware analysis. HTB writeups, CVE-2026-106933.","knowsAbout":["Penetration Testing","Vulnerability Research","Active Directory Security","Web Application Security","Network Security","Offensive Security"],"sameAs":["https://github.com/ctxzero","https://tryhackme.com/p/ctxzero","https://profile.hackthebox.com/profile/019ccad4-67c2-71d4-9991-7d0936b42b9e","https://ctftime.org/team/442036","https://v1olet.xyz"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Certified Penetration Testing Specialist (CPTS)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"Hack The Box"},"url":"https://www.credly.com/badges/2ab3b138-3201-490d-bad0-cbb87b9fe256"},{"@type":"EducationalOccupationalCredential","name":"Certified Web Exploitation Specialist (CWES)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"Hack The Box"},"url":"https://www.credly.com/badges/761ef999-4aa6-40cc-b0ce-6a0ef93e7762/public_url"},{"@type":"EducationalOccupationalCredential","name":"eJPT","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"INE / eLearnSecurity"}},{"@type":"EducationalOccupationalCredential","name":"Cyber Threat Intelligence (CTI101)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"ArcX"}},{"@type":"EducationalOccupationalCredential","name":"Certified LLM Security Expert (CLLMSE)","credentialCategory":"certificate","recognizedBy":{"@type":"Organization","name":"Red Team Leaders"}}]}
@@ -618,8 +618,8 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 <header class="nav" id="nav">
   <nav class="nav-links" id="navLinks" aria-label="Sections">
     <a href="#about">About</a>
-    <a href="#blog">Blog</a>
     <a href="#writeups">Writeups</a>
+    <a href="#blog">Blog</a>
     <a href="#team">Team</a>
     <a href="#credentials">Credentials</a>
   </nav>
@@ -629,8 +629,8 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 
 <nav class="mmenu" id="mmenu" aria-label="Menu">
   <a href="#about">About</a>
-  <a href="#blog">Blog</a>
   <a href="#writeups">Writeups</a>
+  <a href="#blog">Blog</a>
   <a href="#team">Team</a>
   <a href="#credentials">Credentials</a>
   <a href="#contact">Contact</a>
@@ -644,7 +644,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
 <!-- ═════════════ HERO ═════════════ -->
 <section class="hero" id="hero" aria-labelledby="heroTitle">
   <div class="stage-h">
-    <div class="vx" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/hero-wide.webp" width="2560" height="1440" /><img id="vxImg" src="assets/hero-tall.webp" alt="" width="1080" height="1918" decoding="async" fetchpriority="high" /></picture></div>
+    <div class="vx" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/hero-wide-1920.webp 1920w, assets/hero-wide.webp 2560w" sizes="100vw" width="2560" height="1440" /><img id="vxImg" src="assets/hero-tall.webp" srcset="assets/hero-tall-900.webp 900w, assets/hero-tall.webp 1080w" sizes="100vw" alt="" width="1080" height="1918" decoding="async" fetchpriority="high" /></picture></div>
     <canvas class="dust" id="dust" aria-hidden="true"></canvas>
     <div class="blackout" aria-hidden="true"></div>
     <div class="hero-l" aria-hidden="true"></div>
@@ -653,10 +653,6 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     <div class="wrap">
       <h1 id="heroTitle" aria-label="ctxzero"><span aria-hidden="true"><span class="ch" style="--i:0;--dx:-40;--r:-24">c</span><span class="ch" style="--i:1;--dx:30;--r:18">t</span><span class="ch" style="--i:2;--dx:-20;--r:-30">x</span><span class="ch zero" style="--i:3;--dx:50;--r:26">z</span><span class="ch zero" style="--i:4;--dx:-60;--r:-14">e</span><span class="ch zero" style="--i:5;--dx:24;--r:34">r</span><span class="ch zero" style="--i:6;--dx:-30;--r:-20">o</span></span></h1>
       <p class="hline late" style="--d:1.75s">offsec <span class="sl">//</span> dfir</p>
-      <ul class="tagl late" style="--d:1.95s">
-        <li>Penetration tester</li>
-        <li>CPTS &middot; CWES</li>
-      </ul>
       <div class="hlinks late" style="--d:2.15s">
         <a class="w" href="#writeups">Writeups</a>
         <a href="#contact">Contact</a>
@@ -682,7 +678,7 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
         </div>
       </div>
       <dl class="kv">
-        <div><dt>Focus</dt><dd>Web, network, Active Directory</dd></div>
+        <div><dt>Focus</dt><dd>Offense &amp; DFIR</dd></div>
                 <div><dt>Research</dt><dd>Whatever is interesting</dd></div>
         <div><dt>CVE</dt><dd><a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-106933" target="_blank" rel="noopener">CVE-2026-106933</a><span class="kv-n">Stored XSS via SVG upload in the WordPress plugin Blaze Demo Importer</span></dd></div>
         <div><dt>Currently</dt><dd>Blue team, CDSA prep</dd></div>
@@ -698,17 +694,6 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
   </div>
 </section>
 
-
-<!-- ═════════════ BLOG ═════════════ -->
-<section class="sec" id="blog" aria-labelledby="blogTitle">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2" id="blogTitle">Blog</h2>
-      <p>Space for a future blog ;)</p>
-    </div>
-    <div class="void-ls" aria-hidden="true"><span class="p">ctxzero@void</span>:<span class="d">~/blog</span>$ ls -la<br /><span class="m">total 0</span><br /><span class="p">ctxzero@void</span>:<span class="d">~/blog</span>$ <i class="caret"></i></div>
-  </div>
-</section>
 
 <!-- ═════════════ TOOLING ═════════════ -->
 <section class="sec" id="tooling" aria-labelledby="toolTitle">
@@ -760,6 +745,17 @@ html.js .term-body .ln.sh{opacity:1;animation:lnIn .25s var(--ease) both}
     </div>
     <div class="wl" id="wuList" aria-live="polite"><div class="wr-skel"></div><div class="wr-skel"></div><div class="wr-skel"></div></div>
     <noscript><p class="wu-msg">Writeups load from GitHub with JavaScript. Browse them at <a class="link" href="https://github.com/ctxzero/writeups/tree/main/HackTheBox">github.com/ctxzero/writeups</a>.</p></noscript>
+  </div>
+</section>
+
+<!-- ═════════════ BLOG ═════════════ -->
+<section class="sec" id="blog" aria-labelledby="blogTitle">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" id="blogTitle">Blog</h2>
+      <p>Space for a future blog ;)</p>
+    </div>
+    <div class="void-ls" aria-hidden="true"><span class="p">ctxzero@void</span>:<span class="d">~/blog</span>$ ls -la<br /><span class="m">total 0</span><br /><span class="p">ctxzero@void</span>:<span class="d">~/blog</span>$ <i class="caret"></i></div>
   </div>
 </section>
 
